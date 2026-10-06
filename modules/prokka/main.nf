@@ -9,13 +9,14 @@ process PROKKA {
     // `conda` points to the environment file that provides the tool
     label 'process_single'
     conda "envs/prokka_env.yml"
+    publishDir "${params.outdir}/prokka", mode: 'copy'
 
     input:
     genome: Path
 
     // Prokka writes many files into annots/; we only pass the GFF on
     output:
-    gff: Path = file("**/*.gff")
+    gff: Path = file("annots/genome.gff")
 
     // --prefix sets the name of every output file (genome.gff, genome.faa, ...)
     script:
@@ -28,7 +29,7 @@ process PROKKA {
     stub:
     """
     mkdir annots
-    touch annots/${genome}.gff
+    touch annots/genome.gff
     """
 
 
