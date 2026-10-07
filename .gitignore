@@ -3,4 +3,3 @@ work/
 .nextflow*
 .gz
 .claude
-results/busco_results/BUSCO_pilon.fasta/run_alteromonas_odb12
