@@ -1,4 +1,0 @@
-2026-10-04 16:38:16	-	peaceful_cray	-	317f2695cf0db8c93afc209fc30c2aaf	9637660c-731c-47a1-99a3-98977adee9c6	nextflow run week3.nf -stub
-2026-10-04 16:50:58	3.8s	voluminous_albattani	OK	69e7af428123a1233df95873ca23d0e6	9637660c-731c-47a1-99a3-98977adee9c6	nextflow run week3.nf -stub
-2026-10-04 17:09:30	26m 8s	soggy_faraday	ERR	69e7af428123a1233df95873ca23d0e6	9637660c-731c-47a1-99a3-98977adee9c6	nextflow run week3.nf -profile cluster,conda
-2026-10-04 17:35:44	1h 19m 17s	festering_perlman	OK	4919d323d4acd94e1d7d32a9bd52243c	9637660c-731c-47a1-99a3-98977adee9c6	nextflow run week3.nf -profile cluster,conda
