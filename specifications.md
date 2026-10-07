@@ -38,7 +38,7 @@ sections above. "Depends on" should name the upstream step(s) whose output this 
 |Long-read filtering (FILTLONGER)|Long-read FASTQ file|Samplesheet inputs|
 |Draft assembly (FLYE)|Filtered long-read FASTQ file|FILTLONGER|
 |Assembly index construction (BOWTIE2_INDEX)|Draft assembly FASTA|FLYE|
-|Short-read alignment (BOWTIE2_ALIGN|Paired-end short-read FASTQ files and Bowtie2 assembly index|Samplesheet inputs and BOWTIE2_INDEX|
+|Short-read alignment (BOWTIE2_ALIGN)|Paired-end short-read FASTQ files and Bowtie2 assembly index|Samplesheet inputs and BOWTIE2_INDEX|
 |Alignment shortin and indexing (SAMTOOLS_SORT)|Unsorted alignment BAM|BOWTIE2_ALIGN|
 |Assembly polishing (PILON)|Draft assembly FASTA, sorted BAM, and BAM index|FLYE and SAMTOOLS_SORT|
 |Completeness assessment (BUSCO)|Polished assembly FASTA|PILON|
@@ -92,24 +92,13 @@ in the accompanying jupyter notebook.
 
 # Validation Table
 
-The rows below are a worked example from a different (RNA-seq) pipeline, shown only to illustrate
-the expected format and level of detail. Replace them with rows for **this** pipeline's steps.
-Delete the example table before you submit.
-
-| Step | Parameter justification *(sample)* | Confidence *(sample)* | Validation *(sample)* |
-|---|---|---|---|
-| Sequencing quality control | Default FastQC parameters; adapter trimming skipped since STAR soft-clips at alignment | High | Per-base quality >Q30 across all cycles, all 3 samples |
-| Alignment | Default STAR parameters, appropriate for 100bp paired-end reads | Medium | 88-92% uniquely-mapped across samples |
-| Post-alignment QC | Default RSeQC settings; no strandedness flag since library prep is unstranded | Medium | >80% of reads in CDS exons + UTRs, consistent with poly-A selection |
-| QC aggregation & reporting | Default MultiQC settings; no custom config needed | High | All 3 samples present in every module of the report |
-
 | Step | Parameter justification | Confidence | Validation |
 |---|---|---|---|
-| Long-read QC/filtering |Use Filtlong to filter long reads before assembly. Confirm the filtering thresholds in the module retain sufficient coverage while removing shorter or lower-quality reads.||  |
-| Draft assembly (Flye) |  |  |  |
-| Short-read QC |  |  |  |
-| Short-read alignment (Bowtie2) |  |  |  |
-| Assembly polishing (Pilon) |  |  |  |
-| Completeness (BUSCO) |  |  |  |
-| Assembly comparison (QUAST) |  |  |  |
-| Annotation (Prokka) |  |  |  |
+| Long-read QC/filtering | Filtlong’s --min_length 500 --keep_percent 90 removes short reads and retains the highest-ranked 90% of bases | Medium | Compare read quality, length, and total bases before and after filtering. If too little coverage remains, the filtering should be more broad |
+| Draft assembly (Flye) | Assemble filtered long reads using an input mode appropriate for the Nanopore data | Medium | Map long reads back to the assembly to check coverage and support across joins, especially near the 19 QUAST-flagged misassemblies |
+| Short-read QC | Run FastQC on both read mates to assess quality and adapter contamination | Low | Review both FastQC reports. If the adapters or poor-quality bases are common, trim the reads and repeat QC |
+| Short-read alignment (Bowtie2) | Align paired-end reads to the draft assembly to provide evidence for polishing | Low | Check mapping rates, properly paired reads, and coverage, and investigate low-coverage regions and discordant pairs before polishing |
+| Assembly polishing (Pilon) | Use sorted, indexed short-read alignments to correct the draft assembly | Medium | Check read support for Pilon’s changes (mismatches fell from 840 to 833, but indels and misassemblies were unchanged) |
+| Completeness (BUSCO) | Use genome mode with the lineage-specific alteromonas_odb12 dataset | High | Confirm the 99.6% completeness result in the detailed output, and inspect the eight missing and two duplicated marker groups |
+| Assembly comparison (QUAST) | Compare both assemblies with the same reference, GCF_000172635.2, using consistent settings | Medium | Compare genome fraction, mismatches, and misassemblies, and check flagged regions against the reads to distinguish assembly errors from biological differences |
+| Annotation (Prokka) | Predict genes and their functions from the polished assembly | Medium | Check GFF coordinates and gene counts, and compare selected genes with reference annotations and investigate unusually short predictions |
