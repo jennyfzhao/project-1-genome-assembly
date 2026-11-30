@@ -1,6 +1,6 @@
 # Recorded analysis artifacts
 
-`quast_unpolished/` and `quast_polished/` contain selected original QUAST outputs supplied by Jenny Zhao. Each folder retains summary reports, interactive visualizations, structural-discrepancy coordinates, alignment evidence, and detailed contig-analysis output. Folder READMEs describe the retained files.
+`quast_unpolished/` and `quast_polished/` contain selected original QUAST outputs. Each folder retains summary reports, interactive visualizations, structural-discrepancy coordinates, alignment evidence, and detailed contig-analysis output. Folder READMEs describe the retained files.
 
 All 11 metrics in `assembly_metrics.tsv` were verified against these original outputs for both assemblies. Absolute mismatch counts come from the `SNPs` entries in the detailed contig reports. Other comparison metrics come from `report.tsv`. Every table row identifies its source files.
 
