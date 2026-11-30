@@ -1,5 +1,7 @@
 #!/usr/bin/env nextflow
 
+nextflow.enable.types = true
+
 // Assemble Nanopore reads, polish with Illumina reads, and evaluate the genome.
 
 include {FASTQC} from './modules/fastqc'
@@ -20,7 +22,16 @@ include {BUSCO_PLOT} from './modules/busco_plot'
 workflow {
     main:
 
-    read_pairs_ch = channel.fromPath(params.reads).splitCsv(header: true).map { row -> record(name: row.name, long_reads: file(row.nano), short1: file(row.short1), short2: file(row.short2))}
+    read_pairs_ch = channel.fromPath(params.reads, checkIfExists: true)
+        .splitCsv(header: true)
+        .map { row ->
+            record(
+                name: row.name,
+                long_reads: file(row.nano, checkIfExists: true),
+                short1: file(row.short1, checkIfExists: true),
+                short2: file(row.short2, checkIfExists: true)
+            )
+        }
 
     fastqc_ch = read_pairs_ch.flatMap { it -> [record(name: it.name, read: it.short1), record(name: it.name, read: it.short2)]}
     
@@ -51,6 +62,9 @@ workflow {
     busco_plot_ch = BUSCO_PLOT(busco_ch)
 
     publish:
+    draft_assembly = assembly_ch
+    polished_assembly = pilon_ch
+    read_qc = fastqc_out
     quast_out = quast_ch
     quast_unpolished_out = quast_unpolished_ch
     busco_plot_out = busco_plot_ch
@@ -59,6 +73,18 @@ workflow {
 }
 
 output {
+
+    draft_assembly {
+        path "assembly/draft/"
+    }
+
+    polished_assembly {
+        path "assembly/polished/"
+    }
+
+    read_qc {
+        path "fastqc/"
+    }
 
     quast_out {
         path {"quast_polished/"}

@@ -29,7 +29,7 @@ process BOWTIE2_ALIGN {
     // `label` picks a resource profile (cpus) from nextflow.config and
     // `conda` points to the environment file that provides the tool
     label 'process_high'
-    conda 'envs/bowtie2_env.yml'
+    conda "${projectDir}/envs/bowtie2_env.yml"
 
     // Two inputs, passed in this order when the process is called
     input:

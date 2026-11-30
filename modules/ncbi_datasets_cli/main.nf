@@ -8,7 +8,7 @@ process NCBI_DATASETS {
     // `label` picks a resource profile (cpus) from nextflow.config and
     // `conda` points to the environment file that provides the tool
     label 'process_low'
-    conda 'envs/ncbidatasets_env.yml'
+    conda "${projectDir}/envs/ncbidatasets_env.yml"
     // Copy the outputs out of the work directory into params.outdir
     publishDir params.outdir, mode:'copy'
 

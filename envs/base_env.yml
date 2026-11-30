@@ -1,7 +1,8 @@
-name: nextflow_latest
+name: genome-assembly
 channels:
 - conda-forge
 - bioconda 
 
 dependencies:
-- nextflow=25.04.6
+- nextflow=26.04.6
+- openjdk=17

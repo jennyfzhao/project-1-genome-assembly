@@ -25,7 +25,7 @@ process FILTLONGER {
     // `label` picks a resource profile (cpus) from nextflow.config and
     // `conda` points to the environment file that provides the tool
     label 'process_single'
-    conda 'envs/filtlong_env.yml'
+    conda "${projectDir}/envs/filtlong_env.yml"
 
     input:
     reads: AssemblyReads

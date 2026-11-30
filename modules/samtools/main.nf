@@ -24,7 +24,7 @@ process SAMTOOLS_SORT {
     // `label` picks a resource profile (cpus) from nextflow.config and
     // `conda` points to the environment file that provides the tool
     label 'process_medium'
-    conda 'envs/samtools_env.yml'
+    conda "${projectDir}/envs/samtools_env.yml"
 
     input:
     aln: BamRec

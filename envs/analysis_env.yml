@@ -1,0 +1,12 @@
+name: genome-analysis
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.12
+  - jupyterlab
+  - ipykernel
+  - pycirclize
+  - biopython
+  - numpy
+  - matplotlib

@@ -9,7 +9,7 @@ process BUSCO {
     // `label` picks a resource profile (cpus) from nextflow.config and
     // `conda` points to the environment file that provides the tool
     label 'process_high'
-    conda 'envs/busco_env.yml'
+    conda "${projectDir}/envs/busco_env.yml"
 
     input:
     genome: Path

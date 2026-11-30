@@ -6,7 +6,7 @@ Assemble a bacterial genome from Nanopore long reads, polish it using paired-end
 
 ## Inputs
 
-The CSV sample sheet contains `name,nano,short1,short2`. `nano` is the Nanopore FASTQ path, and `short1` and `short2` are paired Illumina FASTQ paths. Compressed FASTQ inputs are supported by the configured tools. The current workflow is configured for one sample per run. The default sample sheet contains paths on the BU Shared Computing Cluster.
+The CSV sample sheet contains `name,nano,short1,short2`. `nano` is the Nanopore FASTQ path, and `short1` and `short2` are paired Illumina FASTQ paths. Compressed FASTQ inputs are supported by the configured tools. The current workflow is configured for one sample per run. The default sample sheet is `samples.example.csv`, which contains portable placeholders. Replace them with absolute read paths. `bac_samples.csv` retains the original cluster metadata.
 
 ## Processing steps
 
@@ -32,7 +32,8 @@ FastQC assesses the short reads. The implemented workflow aligns the supplied re
 
 | Tool | Environment file | Pinned version |
 | --- | --- | --- |
-| Nextflow | `envs/base_env.yml` | 25.04.6 |
+| Nextflow | `envs/base_env.yml` | 26.04.6 |
+| OpenJDK | `envs/base_env.yml` | 17 |
 | FastQC | `envs/fastqc_env.yml` | 0.12.1 |
 | Filtlong | `envs/filtlong_env.yml` | 0.3.0 |
 | Flye | `envs/flye_env.yml` | 2.9.6 |
@@ -44,13 +45,13 @@ FastQC assesses the short reads. The implemented workflow aligns the supplied re
 | NCBI Datasets | `envs/ncbidatasets_env.yml` | 18.6.0 |
 | QUAST | `envs/quast_env.yml` | 5.3.0 |
 
-The recorded report lists Nextflow 26.04.6, while the base environment pins 25.04.6. Confirm an installation that supports this workflow's typed syntax before rerunning it. Tool versions are pinned directly, while transitive dependencies, QUAST's setuptools dependency, and remotely downloaded databases are not fully locked.
+The base environment now pins Nextflow 26.04.6, matching the recorded methods and supporting the typed process syntax. Tool versions are pinned directly, while transitive dependencies, QUAST's setuptools dependency, and remotely downloaded databases are not fully locked.
 
 ## Execution and published outputs
 
 `main.nf` is the complete workflow and imports its processes from `modules/`. The `local,conda` profile runs processes locally with Conda environments. The `cluster,conda` profile uses SGE, the `bf528` allocation, and the `omp` parallel environment. High-resource processes request 16 CPUs on that cluster profile. Local execution defaults to one CPU. Pilon specifies a Java heap of up to 32 GB, while scheduler memory requests are not explicitly configured.
 
-Workflow outputs publish the polished and draft QUAST directories, BUSCO results, and BUSCO figure. Process-level publication copies the reference FASTA and Prokka GFF. Other intermediate files remain in the Nextflow work directory. Prokka generates additional annotation files in its task directory, but the module declares and publishes the GFF only.
+Workflow outputs publish the draft and polished assemblies, FastQC reports, polished and draft QUAST directories, BUSCO results, and BUSCO figure. Process-level publication copies the reference FASTA and Prokka GFF. Filtered reads, assembly indexes, and alignment files remain in the Nextflow work directory. Prokka generates additional annotation files in its task directory, but the module declares and publishes the GFF only.
 
 Selected recorded outputs are committed under `results/`. The original cluster-linked QUAST report directories are unavailable in this copy, so the report notebook provides the recorded QUAST metrics.
 
@@ -66,4 +67,4 @@ Selected recorded outputs are committed under `results/`. The original cluster-l
 | Reference comparison | 98.429% genome fraction and 19 misassemblies | Inspect reads across flagged regions |
 | Annotation | Prokka GFF with embedded genome sequence | Review feature coordinates and gene predictions |
 
-Stub runs check process connections and expected output paths using placeholders. Full-run outputs and supporting reads are needed to assess assembly quality. The analysis report summarizes the recorded run. The current workflow requires further sample-keyed pairing and output naming changes for multiple samples.
+Stub runs check process connections and expected output paths using placeholders. Full-run outputs and supporting reads are needed to assess assembly quality. `assembly-analysis.ipynb` summarizes the recorded run and computes summaries of retained artifacts. The synthetic stub test completed all 14 tasks with Nextflow 26.04.6 on macOS. The full biological pipeline requires the external reads and has not been rerun in this revision. The current workflow requires further sample-keyed pairing and output naming changes for multiple samples.

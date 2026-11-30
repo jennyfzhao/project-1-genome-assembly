@@ -7,7 +7,7 @@ nextflow.enable.types = true
 process BUSCO_PLOT {
     // Uses the same environment as BUSCO, since the plot comes from busco itself
     label 'process_single'
-    conda 'envs/busco_env.yml'
+    conda "${projectDir}/envs/busco_env.yml"
 
     // The BUSCO results directory produced by the BUSCO process
     input:

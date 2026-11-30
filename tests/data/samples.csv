@@ -1,0 +1,2 @@
+name,nano,short1,short2
+synthetic_stub,tests/data/nanopore.fastq,tests/data/illumina_R1.fastq,tests/data/illumina_R2.fastq

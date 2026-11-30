@@ -1,0 +1,12 @@
+metric	draft	polished	unit	source
+contigs	1	1	count	original analysis notebook at commit 9cb4525
+assembly_length	4627921	4627921	bp	original analysis notebook at commit 9cb4525
+contig_N50	4627921	4627921	bp	original analysis notebook at commit 9cb4525
+NGA50	569118	569118	bp	original analysis notebook at commit 9cb4525
+genome_fraction	98.429	98.429	%	original analysis notebook at commit 9cb4525
+duplication_ratio	1.001	1.001	ratio	original analysis notebook at commit 9cb4525
+misassemblies	19	19	count	original analysis notebook at commit 9cb4525
+local_misassemblies	10	10	count	original analysis notebook at commit 9cb4525
+mismatches	840	833	count	original analysis notebook at commit 9cb4525
+mismatches_per_100kbp	18.33	18.18	count/100kbp	original analysis notebook at commit 9cb4525
+GC	44.7	44.7	%	original analysis notebook at commit 9cb4525

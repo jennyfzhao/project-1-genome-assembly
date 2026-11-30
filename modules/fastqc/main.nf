@@ -23,7 +23,7 @@ process FASTQC {
     // `label` picks a resource profile (cpus) from nextflow.config and
     // `conda` points to the environment file that provides the tool
     label 'process_single'
-    conda 'envs/fastqc_env.yml'
+    conda "${projectDir}/envs/fastqc_env.yml"
 
     input:
     reads: FastqRead

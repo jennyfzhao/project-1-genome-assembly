@@ -13,7 +13,7 @@ record FastqRead {
 process FLYE {
     // Assembly is the most resource-hungry step, so it gets the high profile
     label 'process_high'
-    conda 'envs/flye_env.yml'
+    conda "${projectDir}/envs/flye_env.yml"
 
     input:
     reads: FastqRead

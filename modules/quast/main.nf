@@ -9,7 +9,7 @@ process QUAST {
     // `label` picks a resource profile (cpus) from nextflow.config and
     // `conda` points to the environment file that provides the tool
     label 'process_medium'
-    conda 'envs/quast_env.yml'
+    conda "${projectDir}/envs/quast_env.yml"
 
     // Two inputs, passed in this order: (assembly, reference)
     input:

@@ -3,3 +3,7 @@ work/
 .nextflow*
 .gz
 .claude
+results_run/
+results_stub/
+__pycache__/
+.ipynb_checkpoints/

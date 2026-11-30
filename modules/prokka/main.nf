@@ -8,7 +8,7 @@ process PROKKA {
     // `label` picks a resource profile (cpus) from nextflow.config and
     // `conda` points to the environment file that provides the tool
     label 'process_single'
-    conda "envs/prokka_env.yml"
+    conda "${projectDir}/envs/prokka_env.yml"
     publishDir "${params.outdir}/prokka", mode: 'copy'
 
     input:

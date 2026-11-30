@@ -1,0 +1,2 @@
+name,nano,short1,short2
+Alteromonas_macleodii,/absolute/path/to/nanopore.fastq.gz,/absolute/path/to/illumina_R1.fastq.gz,/absolute/path/to/illumina_R2.fastq.gz

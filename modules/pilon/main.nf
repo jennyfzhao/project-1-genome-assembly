@@ -18,7 +18,7 @@ process PILON {
     // `label` picks a resource profile (cpus) from nextflow.config and
     // `conda` points to the environment file that provides the tool
     label 'process_high'
-    conda 'envs/pilon_env.yml'
+    conda "${projectDir}/envs/pilon_env.yml"
 
     // Needs both the original assembly and the reads aligned to it
     input:
