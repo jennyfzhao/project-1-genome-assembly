@@ -30,7 +30,7 @@ The initial assembly/polishing workflow and most process modules came from BU BF
 
 BUSCO recovered 1,820 of 1,828 conserved marker groups from `alteromonas_odb12`, including 1,818 single-copy and two duplicated groups. Eight groups were missing. The contig N50 exceeds the reference-aligned NGA50 of 569,118 bp, so read-level investigation remains necessary to assess structural agreement.
 
-The metrics above are recorded in the [analysis report](assembly-analysis.ipynb). The committed [BUSCO summary](results/busco_results/BUSCO_pilon.fasta/short_summary.specific.alteromonas_odb12.BUSCO_pilon.fasta.json) provides the underlying completeness counts. A [source-labeled metrics table](results/assembly_metrics.tsv) preserves the recorded QUAST values. Original QUAST report files still need to be recovered from the cluster or a backup.
+The metrics above are recorded in the [analysis report](assembly-analysis.ipynb). The committed [BUSCO summary](results/busco_results/BUSCO_pilon.fasta/short_summary.specific.alteromonas_odb12.BUSCO_pilon.fasta.json) provides the underlying completeness counts. A [source-labeled metrics table](results/assembly_metrics.tsv) preserves the recorded QUAST values. Original [polished QUAST reports](results/quast_polished/) are now included and confirm the recorded polished summary metrics. The original draft reports remain to be recovered.
 
 ## Workflow
 
@@ -137,14 +137,15 @@ Select the **Genome analysis** kernel. The [visualization notebook](circos_plot/
 
 ## Evaluation report provenance
 
-The BUSCO JSON is an original tool output. The QUAST table is transcribed from the original analysis notebook, with its source recorded in every row. The original draft and polished QUAST reports were stored on the cluster and were referenced in Git through absolute symlinks. Retrieve their `report.tsv` and `report.txt` files to add the primary evaluation evidence.
+The BUSCO JSON and [polished QUAST reports](results/quast_polished/) are original tool outputs. The polished `report.tsv` confirms ten metrics in the comparison table. The absolute mismatch count and draft metrics remain sourced to the original analysis notebook. Every table row records its sources.
 
-After downloading both QUAST result directories, copy the original reports without editing their contents.
+The polished folder includes all nine uploaded reports in HTML, PDF, text, TSV, and LaTeX formats. Icarus's detailed viewer links require the companion `icarus_viewers/` directory, which was not uploaded.
+
+The original draft QUAST reports remain to be recovered. After downloading that result directory, copy its summaries without editing their contents.
 
 ```bash
-mkdir -p results/quast_unpolished results/quast_polished
+mkdir -p results/quast_unpolished
 cp /path/to/draft-quast/report.tsv /path/to/draft-quast/report.txt results/quast_unpolished/
-cp /path/to/polished-quast/report.tsv /path/to/polished-quast/report.txt results/quast_polished/
 ```
 
 A new full workflow run publishes its QUAST directories under `results_run/`. Keep the run date, parameters, and tool versions with any newly generated reports to establish their provenance.
@@ -156,7 +157,7 @@ The [recorded validation](tests/validation.md) documents the completed checks.
 - The synthetic stub check completed all 14 tasks with Nextflow 26.04.6 on macOS. It checks workflow connections, file staging, and output publication.
 - The analysis notebook executed successfully against the committed artifacts, including consistency checks on BUSCO totals and embedded assembly length.
 - The full assembly pipeline has not been rerun during the portfolio revision. It requires external sequencing reads and compatible bioinformatics tool environments.
-- Original draft and polished QUAST reports remain to be recovered. The recorded values are retained in the sourced metrics table.
+- Original polished QUAST reports are included, with ten summary metrics checked against the comparison table. Original draft QUAST reports remain to be recovered.
 
 ## Interpretation and scope
 

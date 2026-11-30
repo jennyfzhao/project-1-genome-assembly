@@ -1,9 +1,11 @@
 # Recorded analysis artifacts
 
-`assembly_metrics.tsv` transcribes QUAST metrics from the original analysis notebook at commit `9cb4525`. These values describe the recorded BU cluster run. The table is a transcription and has not been regenerated from QUAST in the portfolio cleanup.
+`quast_polished/` contains all nine original polished QUAST files supplied by Jenny Zhao. Its `report.tsv` confirms ten polished metrics in `assembly_metrics.tsv`. The folder README documents each export and the missing Icarus viewer companion directory.
 
-The original `report.tsv`, `report.txt`, and `report.html` files for the draft and polished evaluations were referenced through absolute cluster symlinks. Their contents were not included in Git. Retrieve the original files from the cluster or a backup to make the evaluation fully inspectable. Use the collection command in the main README to add the original summaries.
+`assembly_metrics.tsv` retains the draft-versus-polished comparison. Each row identifies its source. Draft values and the absolute mismatch counts come from the original analysis notebook at commit `9cb4525`. Verified polished metrics are also sourced to `quast_polished/report.tsv`.
+
+The original draft QUAST reports remain to be recovered from the cluster or a backup. See the main README for the copy command.
 
 The BUSCO JSON contains original tool-generated completeness results, software versions, lineage metadata, and assembly statistics. Prokka's GFF contains annotations and the assembled sequence after `##FASTA`. The reference FASTA and exported genome/BUSCO figures are also retained.
 
-A new full pipeline run writes to `results_run/` by default. Stub outputs go to `results_stub/`. Both directories are ignored by Git so recorded artifacts remain distinguishable from new execution outputs.
+A new full pipeline run writes to `results_run/` by default. Stub outputs go to `results_stub/`. Both directories are ignored by Git.

@@ -12,4 +12,4 @@ The check verified published draft/polished assembly placeholders, FastQC report
 
 The analysis notebook was also executed against the retained artifacts. BUSCO groups summed to 1,828, the embedded Prokka sequence length matched the BUSCO assembly length of 4,627,921 bp, and annotation parsing found 3,881 CDS, 16 rRNA, 71 tRNA, and one tmRNA feature.
 
-The full bioinformatics commands were not run in this connection test. Original-read availability and tool-environment compatibility remain prerequisites for a new biological run. The original QUAST reports remain to be recovered.
+The full bioinformatics commands were not run in this connection test. Original-read availability and tool-environment compatibility remain prerequisites for a new biological run. Original polished QUAST reports were subsequently supplied, and ten polished metrics were verified against `report.tsv`. The original draft reports remain to be recovered.

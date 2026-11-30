@@ -1,12 +1,12 @@
 metric	draft	polished	unit	source
-contigs	1	1	count	original analysis notebook at commit 9cb4525
-assembly_length	4627921	4627921	bp	original analysis notebook at commit 9cb4525
-contig_N50	4627921	4627921	bp	original analysis notebook at commit 9cb4525
-NGA50	569118	569118	bp	original analysis notebook at commit 9cb4525
-genome_fraction	98.429	98.429	%	original analysis notebook at commit 9cb4525
-duplication_ratio	1.001	1.001	ratio	original analysis notebook at commit 9cb4525
-misassemblies	19	19	count	original analysis notebook at commit 9cb4525
-local_misassemblies	10	10	count	original analysis notebook at commit 9cb4525
+contigs	1	1	count	draft: original analysis notebook at commit 9cb4525; polished: results/quast_polished/report.tsv
+assembly_length	4627921	4627921	bp	draft: original analysis notebook at commit 9cb4525; polished: results/quast_polished/report.tsv
+contig_N50	4627921	4627921	bp	draft: original analysis notebook at commit 9cb4525; polished: results/quast_polished/report.tsv
+NGA50	569118	569118	bp	draft: original analysis notebook at commit 9cb4525; polished: results/quast_polished/report.tsv
+genome_fraction	98.429	98.429	%	draft: original analysis notebook at commit 9cb4525; polished: results/quast_polished/report.tsv
+duplication_ratio	1.001	1.001	ratio	draft: original analysis notebook at commit 9cb4525; polished: results/quast_polished/report.tsv
+misassemblies	19	19	count	draft: original analysis notebook at commit 9cb4525; polished: results/quast_polished/report.tsv
+local_misassemblies	10	10	count	draft: original analysis notebook at commit 9cb4525; polished: results/quast_polished/report.tsv
 mismatches	840	833	count	original analysis notebook at commit 9cb4525
-mismatches_per_100kbp	18.33	18.18	count/100kbp	original analysis notebook at commit 9cb4525
-GC	44.7	44.7	%	original analysis notebook at commit 9cb4525
+mismatches_per_100kbp	18.33	18.18	count/100kbp	draft: original analysis notebook at commit 9cb4525; polished: results/quast_polished/report.tsv
+GC	44.7	44.7	%	draft: original analysis notebook at commit 9cb4525; polished: results/quast_polished/report.tsv
