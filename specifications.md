@@ -48,7 +48,7 @@ The recorded report lists Nextflow 26.04.6, while the base environment pins 25.0
 
 ## Execution and published outputs
 
-`main.nf` is the complete workflow, also accessible as `part3.nf`. `part1.nf` contains the initial assembly workflow, and `part2.nf` expands it through polishing. These files represent successive development stages. Running the complete workflow requires only `main.nf` and its modules. The `local,conda` profile runs processes locally with Conda environments. The `cluster,conda` profile uses SGE, the `bf528` allocation, and the `omp` parallel environment. High-resource processes request 16 CPUs on that cluster profile. Local execution defaults to one CPU. Pilon specifies a Java heap of up to 32 GB, while scheduler memory requests are not explicitly configured.
+`main.nf` is the complete workflow and imports its processes from `modules/`. The `local,conda` profile runs processes locally with Conda environments. The `cluster,conda` profile uses SGE, the `bf528` allocation, and the `omp` parallel environment. High-resource processes request 16 CPUs on that cluster profile. Local execution defaults to one CPU. Pilon specifies a Java heap of up to 32 GB, while scheduler memory requests are not explicitly configured.
 
 Workflow outputs publish the polished and draft QUAST directories, BUSCO results, and BUSCO figure. Process-level publication copies the reference FASTA and Prokka GFF. Other intermediate files remain in the Nextflow work directory. Prokka generates additional annotation files in its task directory, but the module declares and publishes the GFF only.
 
