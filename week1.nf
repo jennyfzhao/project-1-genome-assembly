@@ -9,7 +9,6 @@ nextflow.enable.types = true
 // less error-prone than remembering tuple positions.
 
 // Everything we know about one sample: its long reads (for assembly) and
-// its paired short reads (for QC and, next week, polishing).
 record AssemblyReads {
     id: String
     long_reads: Path

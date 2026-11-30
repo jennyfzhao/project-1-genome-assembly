@@ -1,104 +1,69 @@
-# Objective
+# Pipeline Specifications
 
-A nextflow pipeline that takes paired-end short reads and long reads
-and generates a polished genome assembly. This will include quality control
-filtering of the long reads, followed by a draft genome assembly using the
-long reads performed by Flye, and finally polishing of the draft assembly using
-the short reads. To perform the polishing, the short reads will be subjected to 
-quality control before being aligned to the draft genome using Bowtie2. The 
-alignments will be sorted and then used by Pilon in conjuction with the draft 
-assembly to produce the final genome assembly. The quality and success of the 
-genome assembly will be ascertained by running PROKKA and BUSCO on the final 
-assembly, and using QUAST to compare the unpolished and final assembly. 
+## Purpose
 
-# Inputs
+Assemble a bacterial genome from Nanopore long reads, polish it using paired-end Illumina reads, annotate the polished sequence, and assess completeness and reference agreement. The configured analysis targets *Alteromonas macleodii* with reference accession `GCF_000172635.2`.
 
-Samplesheet (CSV: name, long_reads, short1, short2)
+## Inputs
 
-# Outputs
+The CSV sample sheet contains `name,nano,short1,short2`. `nano` is the Nanopore FASTQ path, and `short1` and `short2` are paired Illumina FASTQ paths. Compressed FASTQ inputs are supported by the configured tools. The current workflow is configured for one sample per run. The default sample sheet contains paths on the BU Shared Computing Cluster.
 
-Per set of reads for each species (short and long)
-- QC reports for short reads
-- Filtered long reads
-- Draft genome assembly
-- Polished genome assembly
-- BUSCO Outputs
-- QUAST outputs for the unpolished and polished assembly
-- Genome annotation output from Prokka
+## Processing steps
 
-# Pipeline Steps
+| Process | Input | Output | Upstream source |
+| --- | --- | --- | --- |
+| FASTQC | Individual Illumina FASTQ | HTML and ZIP quality reports | Sample sheet |
+| FILTLONGER | Nanopore FASTQ | Filtered FASTQ | Sample sheet |
+| FLYE | Filtered long reads | Draft assembly FASTA | FILTLONGER |
+| BOWTIE2_INDEX | Draft assembly | Bowtie2 index directory | FLYE |
+| BOWTIE2_ALIGN | Illumina pairs and assembly index | Unsorted BAM | Sample sheet and BOWTIE2_INDEX |
+| SAMTOOLS_SORT | Unsorted BAM | Sorted BAM and BAI | BOWTIE2_ALIGN |
+| PILON | Draft assembly and indexed alignments | Polished FASTA | FLYE and SAMTOOLS_SORT |
+| PROKKA | Polished assembly | Genome GFF with embedded sequence | PILON |
+| BUSCO | Polished assembly | Completeness results directory | PILON |
+| BUSCO_PLOT | BUSCO results | Completeness figure | BUSCO |
+| NCBI_DATASETS | Reference accession | Reference FASTA | Configuration |
+| QUAST | Polished assembly and reference | Evaluation reports | PILON and NCBI_DATASETS |
+| QUAST_UNPOLISHED | Draft assembly and reference | Evaluation reports | FLYE and NCBI_DATASETS |
 
-Fill in one row per process in the pipeline. Derive the step list from the Objective and Outputs
-sections above. "Depends on" should name the upstream step(s) whose output this step consumes
-(used for wiring channels).
+FastQC assesses the short reads. The implemented workflow aligns the supplied reads directly to the draft assembly. Filtlong applies `--min_length 500 --keep_percent 90`, Flye uses `--nano-hq`, and BUSCO uses genome mode with `alteromonas_odb12`.
 
-| Step | Input type | Depends on |
-|---|---|---|
-|Short-read quality control (FASTQC)|Paired-end short-read FASTQ files, processed individually|Samplesheet inputs|
-|Long-read filtering (FILTLONGER)|Long-read FASTQ file|Samplesheet inputs|
-|Draft assembly (FLYE)|Filtered long-read FASTQ file|FILTLONGER|
-|Assembly index construction (BOWTIE2_INDEX)|Draft assembly FASTA|FLYE|
-|Short-read alignment (BOWTIE2_ALIGN)|Paired-end short-read FASTQ files and Bowtie2 assembly index|Samplesheet inputs and BOWTIE2_INDEX|
-|Alignment shortin and indexing (SAMTOOLS_SORT)|Unsorted alignment BAM|BOWTIE2_ALIGN|
-|Assembly polishing (PILON)|Draft assembly FASTA, sorted BAM, and BAM index|FLYE and SAMTOOLS_SORT|
-|Completeness assessment (BUSCO)|Polished assembly FASTA|PILON|
-|Assembly comparison (QUAST)|Draft and polished assembly FASTA files|FLYE and PILON|
-|Genome annotation (Prokka)|Polished assembly FASTA|PILON|
+## Software environments
 
-# Development Workflow
+| Tool | Environment file | Pinned version |
+| --- | --- | --- |
+| Nextflow | `envs/base_env.yml` | 25.04.6 |
+| FastQC | `envs/fastqc_env.yml` | 0.12.1 |
+| Filtlong | `envs/filtlong_env.yml` | 0.3.0 |
+| Flye | `envs/flye_env.yml` | 2.9.6 |
+| Bowtie2 | `envs/bowtie2_env.yml` | 2.5.4 |
+| SAMtools | `envs/samtools_env.yml` and `envs/bowtie2_env.yml` | 1.22.1 |
+| Pilon | `envs/pilon_env.yml` | 1.24 |
+| Prokka | `envs/prokka_env.yml` | 1.14.6 |
+| BUSCO | `envs/busco_env.yml` | 6.0.0 |
+| NCBI Datasets | `envs/ncbidatasets_env.yml` | 18.6.0 |
+| QUAST | `envs/quast_env.yml` | 5.3.0 |
 
-Every process defines a `stub:` run that produces placeholder output files. All of
-the stub runs should use the name from the CSV to identify outputs by their species
-of origin.
+The recorded report lists Nextflow 26.04.6, while the base environment pins 25.04.6. Confirm an installation that supports this workflow's typed syntax before rerunning it. Tool versions are pinned directly, while transitive dependencies, QUAST's setuptools dependency, and remotely downloaded databases are not fully locked.
 
-# Environment and Reproducibility
-Conda environments are defined per-tool in the envs/ directory.
+## Execution and published outputs
 
-For each tool used in the pipeline, confirm the conda env pins an exact version (not just a
-channel), and note any tool where exact pinning isn't possible (e.g., no conda-forge/bioconda
-package) and how you're mitigating that.
+`main.nf` is the complete workflow. The `local,conda` profile runs processes locally with Conda environments. The `cluster,conda` profile uses SGE, the `bf528` allocation, and the `omp` parallel environment. High-resource processes request 16 CPUs on that cluster profile. Local execution defaults to one CPU. Pilon specifies a Java heap of up to 32 GB, while scheduler memory requests are not explicitly configured.
 
-| Tool | Env file | Version pinned? |
-|---|---|---|
-|Nextflow|base_env.yml|26.04.6|
-|FastQC|envs/fastqc_env.yml|0.12.1|
-|Filtlong|envs/filtlong_env.yml|0.3.0|
-|Flye|envs/flye_env.yml|2.9.6|
-|Bowtie2|envs/bowtie2_env.yml|2.5.4|
-|Samtools|envs/samtools_env.yml|1.22.1|
-|Pilon|envs/pilon_env.yml|1.24|
-|Prokka|prokka_env.yml|1.14.6|
-|BUSCO|busco_env.yml|6.0.0|
-|NCBI Datasets|ncbidatasets_env.yml|18.6.0|
-|Quast|quast_env.yml|5.3.0|
+Workflow outputs publish the polished and draft QUAST directories, BUSCO results, and BUSCO figure. Process-level publication copies the reference FASTA and Prokka GFF. Other intermediate files remain in the Nextflow work directory. Prokka generates additional annotation files in its task directory, but the module declares and publishes the GFF only.
 
+Selected recorded outputs are committed under `results/`. The original cluster-linked QUAST report directories are unavailable in this copy, so the report notebook provides the recorded QUAST metrics.
 
-# Resource Requirements
+## Quality assessment
 
-Every process has been assigned a label found in `nextflow.config` that requisitions
-an appropriate amount of resources. The most resource intensive steps include Bowtie2 
-index creation, alignment of the short reads, draft assembly by Flye, and assembly polishing
-by pilon.
+| Step | Recorded result or parameter | Follow-up assessment |
+| --- | --- | --- |
+| Long-read filtering | Minimum 500 bp and highest-ranked 90% of bases | Compare read quality, length, and retained coverage |
+| Short-read QC | FastQC on both read mates | Review adapter contamination and base quality |
+| Alignment | Paired-end reads mapped to the draft | Check mapping rates, proper pairing, and coverage |
+| Polishing | Mismatches reduced from 840 to 833 | Inspect read support for corrected bases |
+| Completeness | 1,820 of 1,828 BUSCO groups complete | Investigate eight missing and two duplicated groups |
+| Reference comparison | 98.429% genome fraction and 19 misassemblies | Inspect reads across flagged regions |
+| Annotation | Prokka GFF with embedded genome sequence | Review feature coordinates and gene predictions |
 
-
-# Success Criteria
-
-The stub-run correctly produces named placeholder outputs for each row in the original CSV.
-
-# Out of Scope
-
-Validation, aggregation and interpretation of genome statistics will be done manually
-in the accompanying jupyter notebook.
-
-# Validation Table
-
-| Step | Parameter justification | Confidence | Validation |
-|---|---|---|---|
-| Long-read QC/filtering | Filtlong’s --min_length 500 --keep_percent 90 removes short reads and retains the highest-ranked 90% of bases | Medium | Compare read quality, length, and total bases before and after filtering. If too little coverage remains, the filtering should be more broad |
-| Draft assembly (Flye) | Assemble filtered long reads using an input mode appropriate for the Nanopore data | Medium | Map long reads back to the assembly to check coverage and support across joins, especially near the 19 QUAST-flagged misassemblies |
-| Short-read QC | Run FastQC on both read mates to assess quality and adapter contamination | Low | Review both FastQC reports. If the adapters or poor-quality bases are common, trim the reads and repeat QC |
-| Short-read alignment (Bowtie2) | Align paired-end reads to the draft assembly to provide evidence for polishing | Low | Check mapping rates, properly paired reads, and coverage, and investigate low-coverage regions and discordant pairs before polishing |
-| Assembly polishing (Pilon) | Use sorted, indexed short-read alignments to correct the draft assembly | Medium | Check read support for Pilon’s changes (mismatches fell from 840 to 833, but indels and misassemblies were unchanged) |
-| Completeness (BUSCO) | Use genome mode with the lineage-specific alteromonas_odb12 dataset | High | Confirm the 99.6% completeness result in the detailed output, and inspect the eight missing and two duplicated marker groups |
-| Assembly comparison (QUAST) | Compare both assemblies with the same reference, GCF_000172635.2, using consistent settings | Medium | Compare genome fraction, mismatches, and misassemblies, and check flagged regions against the reads to distinguish assembly errors from biological differences |
-| Annotation (Prokka) | Predict genes and their functions from the polished assembly | Medium | Check GFF coordinates and gene counts, and compare selected genes with reference annotations and investigate unusually short predictions |
+Stub runs check process connections and expected output paths using placeholders. Full-run outputs and supporting reads are needed to assess assembly quality. The analysis report summarizes the recorded run. The current workflow requires further sample-keyed pairing and output naming changes for multiple samples.

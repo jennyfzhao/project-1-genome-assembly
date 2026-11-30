@@ -1,148 +1,117 @@
-# Project 1 - Week 3: Wrapping up and evaluating our assembly
+# Hybrid Genome Assembly of *Alteromonas macleodii*
 
-For the final week, we will be evaluating our assembly and comparing it to a 
-reference genome. As we briefly discussed in class, there are several important 
-criteria we can use to evaluate our assembly, including contiguity, completeness
-and correctness. We will be performing several analyses to look at the quality
-of our genome. 
+A modular Nextflow workflow that assembles Nanopore long reads, polishes the assembly with paired-end Illumina reads, annotates genomic features, and evaluates assembly quality against a reference genome.
 
-## Relevant Resources
+The analyzed genome assembled into a single 4.63 Mb contig with **99.6% BUSCO completeness**. Pilon polishing reduced reference mismatches from 840 to 833. QUAST identified 19 structural discrepancies relative to the reference, motivating further investigation of read support around these regions.
 
-- [Using Conda with VSCode and Jupyter Notebooks]({{site.baseurl}}/guides/notebooks_computational_envs/)
-- [Project 1 Report Guidelines]({{site.baseurl}}/guides/project_report_guidelines/)
+![Circular genome visualization showing coding sequences, RNA features, GC content, and GC skew](circos_plot/circos_plot.png)
 
-## Objectives
+## Results
 
-As with last week, I will provide you with working modules for most of this
-week's new steps - `BUSCO`, `NCBI_DATASETS`, `QUAST`, and `BUSCO_PLOT` - and
-task you with connecting them to form a working pipeline. Please focus on
-understanding how inputs and output channels are passed between processes and
-how to connect them appropriately. Unlike those modules, I will ask you to put
-together the `PROKKA` module yourself: you will have to determine the right
-inputs and outputs as well as the appropriate running command. You will once
-again be provided a description of the workflow and will need to figure
-out the order of operations and dependencies between the processes to
-construct the workflow. 
+| Metric | Draft assembly | Polished assembly |
+| --- | --- | --- |
+| Contigs | 1 | 1 |
+| Assembly length | 4,627,921 bp | 4,627,921 bp |
+| Contig N50 | 4,627,921 bp | 4,627,921 bp |
+| Reference genome fraction | 98.429% | 98.429% |
+| Duplication ratio | 1.001 | 1.001 |
+| QUAST misassemblies | 19 | 19 |
+| Mismatches per 100 kbp | 18.33 | 18.18 |
+| GC content | 44.70% | 44.70% |
 
-You should also use the remaining time to put together your
-writeup for project 1 if you haven't already.
+BUSCO recovered 1,820 of 1,828 conserved marker groups from `alteromonas_odb12`, including 1,818 single-copy and two duplicated groups. Eight groups were missing. The contig N50 exceeds the reference-aligned NGA50 of 569,118 bp, so read-level investigation remains necessary to assess structural agreement.
 
+The metrics above are recorded in the [analysis report](project-1-report.ipynb). The committed [BUSCO summary](results/busco_results/BUSCO_pilon.fasta/short_summary.specific.alteromonas_odb12.BUSCO_pilon.fasta.json) provides the underlying completeness counts. Full QUAST reports are not included in this repository.
 
-## Setting up
-
-1. Clone the GitHub repo for this project - you may find the link on Blackboard
-
-## Tasks
-
-### Always confirm your workflow with a `-stub` run first
-
-As in the previous two weeks, verify each change you make below by running
-
-```bash
-nextflow run week3.nf -stub
-```
-
-A `-stub` run executes each process's `stub:` block (the placeholder `touch`
-commands) instead of its real `script:` block, so it finishes almost
-instantly and doesn't require building conda environments or submitting jobs
-to the SCC. That means a successful stub run only tells you that your
-channels and processes are wired together correctly and producing outputs
-named the way downstream steps expect - it does **not** confirm that the
-command you write for `PROKKA`, or the real commands in the other modules,
-are actually correct.
-
-
-### Write the PROKKA module
-
-Unlike this week's other new modules, `modules/prokka/main.nf` is left for
-you to write from scratch.
-
-1. Create the `PROKKA` process in `modules/prokka/main.nf`, following the
-same structure as this week's other modules (`label`, `conda`,
-`publishDir`, `input:`, `output:`, `script:`, and a `stub:` block).
-
-2. This process should take a genome assembly (the same way `BUSCO` and
-`QUAST` do) as input and produce Prokka's annotation output.
-
-3. Look up Prokka's documentation for the appropriate command, making sure
-to specify an appropriate label and use `$task.cpus` in the command for the
-number of threads.
-
-### Connect the processes
+## Workflow
 
 ```mermaid
 flowchart TD
-    samples[/bac_samples.csv/] --> FASTQC
-    samples --> FILTLONGER
-    samples --> BOWTIE2_ALIGN
-    FILTLONGER --> FLYE
-    FLYE --> BOWTIE2_INDEX
-    BOWTIE2_INDEX --> BOWTIE2_ALIGN
-    BOWTIE2_ALIGN --> SAMTOOLS_SORT
-    FLYE --> PILON
-    SAMTOOLS_SORT --> PILON
-
-    ref[/params.ref_genome/] --> NCBI_DATASETS
-
-    PILON --> PROKKA
-    PILON --> BUSCO
-    BUSCO --> BUSCO_PLOT
-    PILON --> QUAST
-    NCBI_DATASETS --> QUAST
-    FLYE --> QUAST_UNPOLISHED
-    NCBI_DATASETS --> QUAST_UNPOLISHED
-
-    classDef week3 fill:#fde68a,stroke:#b45309,color:#000
-    class PROKKA,BUSCO,BUSCO_PLOT,NCBI_DATASETS,QUAST,QUAST_UNPOLISHED week3
+    L["Nanopore reads"] --> F["Filtlong"]
+    F --> A["Flye assembly"]
+    S["Illumina read pairs"] --> Q["FastQC"]
+    S --> B["Bowtie2 alignment"]
+    A --> I["Bowtie2 index"]
+    I --> B
+    B --> M["SAMtools sort and index"]
+    M --> P["Pilon polishing"]
+    A --> P
+    P --> G["Prokka annotation"]
+    P --> C["BUSCO completeness"]
+    C --> V["BUSCO plot"]
+    A --> U["Draft QUAST evaluation"]
+    P --> E["Polished QUAST evaluation"]
+    R["NCBI reference"] --> U
+    R --> E
 ```
 
-*Highlighted nodes are this week's new processes.*
+Filtlong retains the highest-ranked 90% of bases from reads at least 500 bp long. Flye uses `--nano-hq`. Paired-end reads are aligned to the draft assembly and provide evidence for Pilon correction. Both assemblies are compared with reference accession `GCF_000172635.2`.
 
-1. Look at the inputs and outputs of each module - including the `PROKKA`
-module you just wrote - and try to construct the workflow by passing the
-correct channels to each process. You will need to understand the order of
-operations and the dependencies between the processes to construct the
-workflow. If you find it useful, I have included a visual representation of
-the DAG for the workflow in the diagram above.
+## Run the workflow
 
-   Note that `QUAST` is imported twice in `week3.nf` - once as `QUAST` and once
-   aliased as `QUAST_UNPOLISHED` - so that you can reuse the same process to
-   compare both the polished and unpolished assemblies against a reference.
-   Under the `// THIS WEEK` comment in the `workflow` block, you'll need to:
+The original analysis ran on Boston University's Shared Computing Cluster using Conda environments. Raw sequencing reads are external inputs. The supplied sample sheet points to the original cluster dataset, so update the paths before running elsewhere.
 
-   - Annotate the polished assembly with `PROKKA`.
-   - Run `BUSCO` on the polished assembly to assess its completeness.
-   - Use `NCBI_DATASETS` to download the reference genome named in
-     `params.ref_genome` (set in `nextflow.config`), so you have something to
-     compare your assembly against.
-   - Run `QUAST` comparing the **polished** assembly to the downloaded reference.
-   - Run `QUAST_UNPOLISHED` comparing the **unpolished** assembly to the same
-     reference, so you can see what Pilon's polishing step actually improved.
-   - Run `BUSCO_PLOT` on the `BUSCO` output to visualize its completeness
-     results.
-
-   *Please note that while you can alter the inputs / outputs, you should
-   be able to run the pipeline successfully by simply passing the correct outputs
-   to the correct processes. If you do change the inputs / outputs, you will need
-   to ensure that the pipeline still runs successfully.* 
-
-2. Once your `-stub` runs succeed, run the pipeline for real and observe if
-it runs successfully. If it doesn't, you will need to go back and fix the
-workflow. You should use the following command:
+1. Clone this repository and enter its directory.
 
    ```bash
-   nextflow run week3.nf -profile cluster,conda
+   git clone https://github.com/jennyfzhao/project-1-genome-assembly.git
+   cd project-1-genome-assembly
    ```
 
-### Finalize the project report for project 1
+2. Install Nextflow and Conda or Mamba. The workflow uses typed Nextflow syntax, including records and workflow outputs, so the Nextflow installation must support those features. The original report records Nextflow 26.04.6, while `envs/base_env.yml` pins 25.04.6. Resolve that version discrepancy in your execution environment before reproducing the run.
 
-Follow the [Project 1 Report Guidelines]({{site.baseurl}}/guides/project_report_guidelines/) to make a final report for this project.
+3. Prepare a sample sheet with one sample and these exact columns. `nano` supplies the long-read file.
 
-## Week 3 Recap
+   ```csv
+   name,nano,short1,short2
+   Alteromonas_macleodii,/path/to/nanopore.fastq.gz,/path/to/illumina_R1.fastq.gz,/path/to/illumina_R2.fastq.gz
+   ```
 
-- [ ] Write the `PROKKA` module (label, inputs, outputs, script, and stub)
-- [ ] Connect `PROKKA`, `BUSCO`, `NCBI_DATASETS`, `QUAST`, `QUAST_UNPOLISHED`,
-and `BUSCO_PLOT` into the workflow
-- [ ] Run the pipeline with `-stub` and confirm it completes successfully
-- [ ] Run the pipeline for real with `nextflow run week3.nf -profile cluster,conda`
-- [ ] Finalize the project report for project 1
+4. Check process connections and expected output names using a separate output directory.
+
+   ```bash
+   nextflow run main.nf -profile local -stub-run \
+     --reads /path/to/samples.csv --outdir results_stub
+   ```
+
+   Stub runs create placeholder files. Evaluate biological results using a full run.
+
+5. Run the analysis with tool-specific Conda environments.
+
+   ```bash
+   nextflow run main.nf -profile local,conda \
+     --reads /path/to/samples.csv --outdir results_run \
+     --ref_genome GCF_000172635.2 -resume
+   ```
+
+   On the original BU cluster, use `-profile cluster,conda`. That profile uses SGE and the `bf528` project allocation. Adjust it for another cluster. Local execution defaults to one CPU, and Pilon requests a Java heap of up to 32 GB. Network access is needed for environment creation, the reference download, and BUSCO lineage data.
+
+## Files and outputs
+
+| Path | Contents |
+| --- | --- |
+| `main.nf` | Complete assembly, polishing, annotation, and evaluation workflow |
+| `modules/` | Individual Nextflow processes with stub blocks |
+| `envs/` | Tool-specific Conda environment definitions |
+| `nextflow.config` | Input defaults and local/SGE execution profiles |
+| `bac_samples.csv` | Original sample metadata and cluster read paths |
+| `specifications.md` | Pipeline inputs, outputs, software versions, and validation considerations |
+| `project-1-report.ipynb` | Methods, recorded results, and interpretation |
+| `circos_plot/` | Circular genome visualization notebook and exported figures |
+| `results/` | Selected annotation, reference, and BUSCO artifacts from the recorded run |
+| `week1.nf`, `week2.nf` | Earlier development stages retained for provenance |
+| `week3.nf` | Compatibility link to the complete workflow in `main.nf` |
+
+A complete run publishes QUAST evaluations under `quast_polished/` and `quast_unpolished/`, BUSCO results under `busco_results/`, the BUSCO figure under `busco/`, the Prokka GFF under `prokka/`, and the downloaded reference under the configured output directory. Intermediate outputs, including FastQC reports, filtered reads, assemblies, and BAM files, remain in Nextflow's task work directories. Retain `work/` when inspecting those outputs or resuming a run.
+
+The [visualization notebook](circos_plot/circos_plot.ipynb) reads the committed Prokka GFF and its embedded sequence. It can be run from the repository root or `circos_plot/` after installing its Python dependencies.
+
+## Interpretation and scope
+
+The assembly recovers most conserved gene content in one contig. Polishing gives a small improvement in agreement with the reference. QUAST discrepancies may reflect assembly errors or biological differences and require inspection of the supporting reads. A single contig and a circular visualization alone do not establish chromosome circularity.
+
+The workflow is configured for the single *A. macleodii* sample in this analysis. Several modules use fixed output names and the BUSCO lineage is set to `alteromonas_odb12`. Additional samples or species require changes to sample pairing, output naming, and lineage selection.
+
+## Acknowledgments
+
+Developed by Jenny Zhao using the workflow foundation and teaching materials provided by Boston University's BF528 course. The repository retains the original commit history and course-derived modules. This personal version presents the assembly workflow, analysis, and visualizations as a portfolio project.

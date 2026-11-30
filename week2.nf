@@ -3,7 +3,6 @@
 // Enable Nextflow's typed syntax (records and typed process inputs/outputs)
 nextflow.enable.types = true
 
-// This week we polish the Flye assembly with the short reads:
 //   assembly -> bowtie2 index -> align short reads -> sort/index BAM -> Pilon
 
 // A bowtie2 index is a set of files that share a common prefix. We carry
@@ -146,7 +145,6 @@ process PILON {
 
 }
 
-// Rather than copying last week's processes into this file, import them
 // from their modules. Each module holds one process in its own main.nf.
 include {FASTQC} from './modules/fastqc/main.nf'
 include {FILTLONGER} from './modules/filtlonger/main.nf'
