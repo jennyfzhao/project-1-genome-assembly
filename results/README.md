@@ -1,11 +1,11 @@
 # Recorded analysis artifacts
 
-`quast_polished/` contains all nine original polished QUAST files supplied by Jenny Zhao. Its `report.tsv` confirms ten polished metrics in `assembly_metrics.tsv`. The folder README documents each export and the missing Icarus viewer companion directory.
+`quast_unpolished/` and `quast_polished/` contain selected original QUAST outputs supplied by Jenny Zhao. Each folder retains summary reports, interactive visualizations, structural-discrepancy coordinates, alignment evidence, and detailed contig-analysis output. Folder READMEs describe the retained files.
 
-`assembly_metrics.tsv` retains the draft-versus-polished comparison. Each row identifies its source. Draft values and the absolute mismatch counts come from the original analysis notebook at commit `9cb4525`. Verified polished metrics are also sourced to `quast_polished/report.tsv`.
+All 11 metrics in `assembly_metrics.tsv` were verified against these original outputs for both assemblies. Absolute mismatch counts come from the `SNPs` entries in the detailed contig reports. Other comparison metrics come from `report.tsv`. Every table row identifies its source files.
 
-The original draft QUAST reports remain to be recovered from the cluster or a backup. See the main README for the copy command.
+The original archives contained 47 tool files per evaluation. Each curated folder retains ten tool files plus a README. Duplicate exports, separate plot PDFs, redundant assembly FASTA copies, and intermediate alignment files were omitted. The original contents of retained tool files are preserved.
 
-The BUSCO JSON contains original tool-generated completeness results, software versions, lineage metadata, and assembly statistics. Prokka's GFF contains annotations and the assembled sequence after `##FASTA`. The reference FASTA and exported genome/BUSCO figures are also retained.
+The BUSCO JSON contains original completeness results and assembly statistics. Prokka's GFF contains annotations and the assembled sequence after `##FASTA`. The reference FASTA and exported genome/BUSCO figures are also retained.
 
-A new full pipeline run writes to `results_run/` by default. Stub outputs go to `results_stub/`. Both directories are ignored by Git.
+New biological runs write to `results_run/` by default. Stub outputs go to `results_stub/`. Both directories are ignored by Git.

@@ -1,0 +1,20 @@
+##gff-version 3
+contig_1	QUAST	possible_assembly_error	352056	352057	.	.	.	Name=Extensive misassembly;type=relocation;Note=inconsistency is 11365
+contig_1	QUAST	possible_assembly_error	820171	820172	.	.	.	Name=Extensive misassembly;type=relocation;Note=inconsistency is -1001410
+contig_1	QUAST	possible_assembly_error	823948	823949	.	.	.	Name=Extensive misassembly;type=relocation;Note=inconsistency is 1001478
+contig_1	QUAST	possible_assembly_error	1454455	1454456	.	.	.	Name=Extensive misassembly;type=relocation;Note=inconsistency is -212623
+contig_1	QUAST	possible_assembly_error	1455637	1455638	.	.	.	Name=Extensive misassembly;type=relocation;Note=inconsistency is 211439
+contig_1	QUAST	possible_assembly_error	1474074	1474185	.	.	.	Name=Extensive misassembly;type=relocation;Note=inconsistency is 28740
+contig_1	QUAST	possible_assembly_error	2335649	2337716	.	.	.	Name=Extensive misassembly;type=relocation;Note=inconsistency is -2066
+contig_1	QUAST	possible_assembly_error	2771394	2771395	.	.	.	Name=Extensive misassembly;type=relocation;Note=inconsistency is -3699673
+contig_1	QUAST	possible_assembly_error	2780295	2780296	.	.	.	Name=Extensive misassembly;type=relocation;Note=inconsistency is 3690773
+contig_1	QUAST	possible_assembly_error	3349413	3349415	.	.	.	Name=Extensive misassembly;type=relocation;Note=inconsistency is 2797978
+contig_1	QUAST	possible_assembly_error	3354679	3354684	.	.	.	Name=Extensive misassembly;type=relocation;Note=inconsistency is -3372000
+contig_1	QUAST	possible_assembly_error	3355063	3355096	.	.	.	Name=Extensive misassembly;type=relocation;Note=inconsistency is 4721
+contig_1	QUAST	possible_assembly_error	3407011	3427248	.	.	.	Name=Extensive misassembly;type=relocation;Note=inconsistency is -20284
+contig_1	QUAST	possible_assembly_error	3646713	3646714	.	.	.	Name=Extensive misassembly;type=relocation;Note=inconsistency is 2594257
+contig_1	QUAST	possible_assembly_error	3652129	3652244	.	.	.	Name=Extensive misassembly;type=relocation;Note=inconsistency is 2818663
+contig_1	QUAST	possible_assembly_error	3751840	3751999	.	.	.	Name=Extensive misassembly;type=relocation;Note=inconsistency is 28790
+contig_1	QUAST	possible_assembly_error	4051155	4054532	.	.	.	Name=Extensive misassembly;type=relocation;Note=inconsistency is -3374
+contig_1	QUAST	possible_assembly_error	4213530	4213531	.	.	.	Name=Extensive misassembly;type=relocation;Note=inconsistency is 254011
+contig_1	QUAST	possible_assembly_error	4214555	4214556	.	.	.	Name=Extensive misassembly;type=relocation;Note=inconsistency is -255035

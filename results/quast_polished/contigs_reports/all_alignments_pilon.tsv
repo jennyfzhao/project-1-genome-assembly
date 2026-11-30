@@ -1,0 +1,65 @@
+S1	E1	S2	E2	Reference	Contig	IDY	Ambiguous	Best_group
+3338394	3689742	352056	88	NC_018632.1	contig_1_pilon	99.81		True
+relocation, inconsistency = 11365
+3109632	3327028	569460	352057	NC_018632.1	contig_1_pilon	100.0		True
+local misassembly
+2964030	3109104	714542	569461	NC_018632.1	contig_1_pilon	99.99		True
+indel: stretch of mismatches
+2963579	2963897	714993	714675	NC_018632.1	contig_1_pilon	100.0		True
+local misassembly
+2963887	2963995	715100	714994	NC_018632.1	contig_1_pilon	96.55		True
+local misassembly
+2859082	2963578	820171	715673	NC_018632.1	contig_1_pilon	99.99		True
+relocation, inconsistency = -1001410
+3856707	3860491	823948	820172	NC_018632.1	contig_1_pilon	98.89		True
+relocation, inconsistency = 1001478
+2435754	2855228	1243681	823949	NC_018632.1	contig_1_pilon	99.94		True
+local misassembly
+2348575	2435754	1331328	1244146	NC_018632.1	contig_1_pilon	99.99		True
+local misassembly
+2225993	2348575	1454455	1331869	NC_018632.1	contig_1_pilon	99.99		True
+relocation, inconsistency = -212623
+2437434	2438615	1455637	1454456	NC_018632.1	contig_1_pilon	100.0		True
+relocation, inconsistency = 211439
+2207558	2225994	1474074	1455638	NC_018632.1	contig_1_pilon	99.99		True
+relocation, inconsistency = 28740
+1489282	2178707	2164798	1474185	NC_018632.1	contig_1_pilon	99.82		True
+local misassembly
+1319463	1489513	2335649	2164799	NC_018632.1	contig_1_pilon	99.52		True
+relocation, inconsistency = -2066
+1073876	1319462	2583426	2337716	NC_018632.1	contig_1_pilon	99.93		True
+local misassembly
+886478	1074431	2771394	2583427	NC_018632.1	contig_1_pilon	99.93		True
+relocation, inconsistency = -3699673
+4577251	4586150	2780295	2771395	NC_018632.1	contig_1_pilon	99.99		True
+relocation, inconsistency = 3690773
+318124	886477	3349413	2780296	NC_018632.1	contig_1_pilon	99.86		True
+relocation, inconsistency = 2797978
+3684457	3689742	3349415	3354679	NC_018632.1	contig_1_pilon	98.87		True
+relocation, inconsistency = -3372000
+317747	318126	3354684	3355063	NC_018632.1	contig_1_pilon	98.42		True
+relocation, inconsistency = 4721
+261079	312993	3407011	3355096	NC_018632.1	contig_1_pilon	100.0		True
+relocation, inconsistency = -20284
+41666	261126	3646713	3427248	NC_018632.1	contig_1_pilon	100.0		True
+relocation, inconsistency = 2594257
+2855384	2860747	3646714	3652129	NC_018632.1	contig_1_pilon	98.09		True
+relocation, inconsistency = 2818663
+1	36606	3688860	3652244	NC_018632.1	contig_1_pilon	99.97		True
+fake: not a misassembly [linear representation of circular genome]
+4590873	4653851	3751840	3688861	NC_018632.1	contig_1_pilon	99.99		True
+relocation, inconsistency = 28790
+4262781	4561924	4051155	3751999	NC_018632.1	contig_1_pilon	100.0		True
+relocation, inconsistency = -3374
+4103787	4262778	4213530	4054532	NC_018632.1	contig_1_pilon	99.99		True
+relocation, inconsistency = 254011
+3848753	3849775	4214555	4213531	NC_018632.1	contig_1_pilon	98.69		True
+relocation, inconsistency = -255035
+4056623	4103787	4261740	4214556	NC_018632.1	contig_1_pilon	99.66		True
+local misassembly
+4034450	4055496	4284105	4262924	NC_018632.1	contig_1_pilon	98.36		True
+local misassembly
+3850679	4033522	4467097	4284302	NC_018632.1	contig_1_pilon	99.63		True
+local misassembly
+3689739	3850423	4627901	4467098	NC_018632.1	contig_1_pilon	99.92		True
+CONTIG	contig_1_pilon	4627921	misassembled

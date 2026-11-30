@@ -30,7 +30,7 @@ The initial assembly/polishing workflow and most process modules came from BU BF
 
 BUSCO recovered 1,820 of 1,828 conserved marker groups from `alteromonas_odb12`, including 1,818 single-copy and two duplicated groups. Eight groups were missing. The contig N50 exceeds the reference-aligned NGA50 of 569,118 bp, so read-level investigation remains necessary to assess structural agreement.
 
-The metrics above are recorded in the [analysis report](assembly-analysis.ipynb). The committed [BUSCO summary](results/busco_results/BUSCO_pilon.fasta/short_summary.specific.alteromonas_odb12.BUSCO_pilon.fasta.json) provides the underlying completeness counts. A [source-labeled metrics table](results/assembly_metrics.tsv) preserves the recorded QUAST values. Original [polished QUAST reports](results/quast_polished/) are now included and confirm the recorded polished summary metrics. The original draft reports remain to be recovered.
+The [analysis report](assembly-analysis.ipynb) summarizes the results. Original [draft QUAST reports](results/quast_unpolished/), [polished QUAST reports](results/quast_polished/), and the [BUSCO summary](results/busco_results/BUSCO_pilon.fasta/short_summary.specific.alteromonas_odb12.BUSCO_pilon.fasta.json) provide the supporting evidence. All 11 metrics in the [comparison table](results/assembly_metrics.tsv) have been checked against the original QUAST summaries and detailed contig reports.
 
 ## Workflow
 
@@ -135,20 +135,13 @@ jupyter lab
 
 Select the **Genome analysis** kernel. The [visualization notebook](circos_plot/circos_plot.ipynb) reads the committed Prokka GFF and its embedded sequence. It also supports launch from `circos_plot/`. The visualization environment pins Python 3.12. Plotting dependencies are specified without an exact historical lock.
 
-## Evaluation report provenance
+## Evaluation reports
 
-The BUSCO JSON and [polished QUAST reports](results/quast_polished/) are original tool outputs. The polished `report.tsv` confirms ten metrics in the comparison table. The absolute mismatch count and draft metrics remain sourced to the original analysis notebook. Every table row records its sources.
+Both `results/quast_unpolished/` and `results/quast_polished/` contain a focused selection of original QUAST outputs. Each includes a TSV summary, PDF report, interactive HTML report, Icarus viewer and its companion pages, structural-discrepancy coordinates, alignment table, classification summary, and detailed contig-analysis output.
 
-The polished folder includes all nine uploaded reports in HTML, PDF, text, TSV, and LaTeX formats. Icarus's detailed viewer links require the companion `icarus_viewers/` directory, which was not uploaded.
+The comparison metrics are verified against `report.tsv`. Absolute mismatch counts of 840 and 833 are verified against the `SNPs` entries in the original contig-analysis outputs. Every comparison row identifies its primary source files.
 
-The original draft QUAST reports remain to be recovered. After downloading that result directory, copy its summaries without editing their contents.
-
-```bash
-mkdir -p results/quast_unpolished
-cp /path/to/draft-quast/report.tsv /path/to/draft-quast/report.txt results/quast_unpolished/
-```
-
-A new full workflow run publishes its QUAST directories under `results_run/`. Keep the run date, parameters, and tool versions with any newly generated reports to establish their provenance.
+Duplicate exports and intermediate alignment files are omitted from the repository. The retained tool outputs preserve their original contents. Download the result folders to open the interactive HTML reports locally. GitHub displays the HTML source and provides a preview of the PDF reports.
 
 ## Validation status
 
@@ -157,7 +150,7 @@ The [recorded validation](tests/validation.md) documents the completed checks.
 - The synthetic stub check completed all 14 tasks with Nextflow 26.04.6 on macOS. It checks workflow connections, file staging, and output publication.
 - The analysis notebook executed successfully against the committed artifacts, including consistency checks on BUSCO totals and embedded assembly length.
 - The full assembly pipeline has not been rerun during the portfolio revision. It requires external sequencing reads and compatible bioinformatics tool environments.
-- Original polished QUAST reports are included, with ten summary metrics checked against the comparison table. Original draft QUAST reports remain to be recovered.
+- Both original QUAST evaluations are included. All 11 comparison metrics were verified for each assembly, and the retained Icarus pages have their local companion files.
 
 ## Interpretation and scope
 

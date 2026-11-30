@@ -53,7 +53,7 @@ The base environment now pins Nextflow 26.04.6, matching the recorded methods an
 
 Workflow outputs publish the draft and polished assemblies, FastQC reports, polished and draft QUAST directories, BUSCO results, and BUSCO figure. Process-level publication copies the reference FASTA and Prokka GFF. Filtered reads, assembly indexes, and alignment files remain in the Nextflow work directory. Prokka generates additional annotation files in its task directory, but the module declares and publishes the GFF only.
 
-Selected recorded outputs are committed under `results/`. Original polished QUAST reports are included in `results/quast_polished/`. Ten polished metrics were verified against `report.tsv`. The original draft report directory remains unavailable, so draft metrics and absolute mismatch counts retain the original notebook as their source.
+Selected recorded outputs are committed under `results/`. Selected original QUAST outputs are included in `results/quast_polished/` and `results/quast_unpolished/`. All 11 comparison metrics are verified for both assemblies against summary TSVs and detailed contig reports. Icarus companion pages, alignment tables, and misassembly coordinates are retained.
 
 ## Quality assessment
 

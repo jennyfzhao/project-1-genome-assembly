@@ -1,0 +1,21 @@
+Assembly	pilon
+# misassemblies	19
+  # contig misassemblies	19
+    # c. relocations	19
+    # c. translocations	0
+    # c. inversions	0
+  # scaffold misassemblies	0
+    # s. relocations	0
+    # s. translocations	0
+    # s. inversions	0
+# misassembled contigs	1
+Misassembled contigs length	4627921
+# local misassemblies	10
+# scaffold gap ext. mis.	0
+# scaffold gap loc. mis.	0
+# unaligned mis. contigs	0
+# mismatches	833
+# indels	281
+    # indels (<= 5 bp)	238
+    # indels (> 5 bp)	43
+Indels length	4973

@@ -1,11 +1,16 @@
 # Polished assembly QUAST evaluation
 
-Original QUAST files supplied by Jenny Zhao from the polished assembly evaluation. The assembly is labeled `pilon`, with reference length 4,653,851 bp.
+Selected original QUAST outputs supplied by Jenny Zhao. The assembly is labeled `pilon`.
 
-- `report.tsv` and `report.txt` contain the primary summary metrics.
-- `report.html` and `report.pdf` provide formatted reports.
-- `report.tex` is the LaTeX export.
-- `transposed_report.tsv`, `.txt`, and `.tex` provide alternate table orientations.
-- `icarus.html` is the Icarus overview. Its detailed contig and alignment links require the original `icarus_viewers/` directory, which was not included in these uploads.
+| File | Purpose |
+| --- | --- |
+| `report.tsv` | Machine-readable quality metrics |
+| `report.pdf` | Downloadable summary for quick review |
+| `report.html` | Interactive summary and plots |
+| `icarus.html` and `icarus_viewers/` | Interactive contig and alignment visualization |
+| `contigs_reports/pilon.misassemblies.gff` | Coordinates of structural discrepancies |
+| `contigs_reports/all_alignments_pilon.tsv` | Reference-alignment evidence |
+| `contigs_reports/misassemblies_report.tsv` | Structural discrepancy classifications |
+| `contigs_reports/contigs_report_pilon.stdout` | Detailed analysis including total SNP counts |
 
-All nine uploaded reports are retained without content changes. Ten polished metrics in the comparison table were checked directly against `report.tsv`. The absolute mismatch count in the historical comparison remains sourced to the original analysis notebook because the summary TSV lists the mismatch rate only.
+The retained tool files preserve their original contents. Duplicate text/LaTeX exports, separate plot exports, redundant assembly sequences, and intermediate alignment files were omitted. Download this folder and open `report.html` or `icarus.html` locally to use the interactive reports.

@@ -1,0 +1,143 @@
+Aligning contigs to reference...
+	Aligning contigs to the reference
+Filtering alignments...
+Parsing coords...
+Loading reference...
+	Loaded [NC_018632.1]
+	Total Regions: 1
+	Total Region Length: 4653851
+Analyzing contigs...
+CONTIG: contig_1 (4627921bp)
+Best alignment score: 689370.9 (LEN: 690614, IDY: 99.82), Total number of alignments: 43
+			Looking for the best set of alignments (out of 43 total alignments)
+			Skipping redundant alignments after choosing the best set of alignments
+		Skipping redundant alignment 774551 774666 | 3751771 3751886 | 116 116 | 98.28 | NC_018632.1 contig_1
+		Skipping redundant alignment 3684457 3689742 | 823866 818592 | 5286 5275 | 98.85 | NC_018632.1 contig_1
+		Skipping redundant alignment 2178589 2178707 | 4284072 4284190 | 119 119 | 95.8 | NC_018632.1 contig_1
+		Skipping redundant alignment 1819757 1819851 | 4284242 4284336 | 95 95 | 97.89 | NC_018632.1 contig_1
+		Skipping redundant alignment 774551 774666 | 4284337 4284222 | 116 116 | 98.28 | NC_018632.1 contig_1
+		Skipping redundant alignment 3890570 3891836 | 1454420 1455686 | 1267 1267 | 99.84 | NC_018632.1 contig_1
+		Skipping redundant alignment 774552 774666 | 1474039 1474153 | 115 115 | 96.52 | NC_018632.1 contig_1
+		Skipping redundant alignment 316227 317746 | 3354678 3353159 | 1520 1520 | 99.93 | NC_018632.1 contig_1
+		Skipping redundant alignment 3856660 3862070 | 3349287 3354679 | 5411 5393 | 98.93 | NC_018632.1 contig_1
+		Skipping redundant alignment 317747 318080 | 3652047 3652380 | 334 334 | 97.9 | NC_018632.1 contig_1
+		Skipping redundant alignment 1819757 1819851 | 3751866 3751772 | 95 95 | 97.89 | NC_018632.1 contig_1
+		This contig has several significant sets of alignments. [An ambiguously mapped contig]
+		Using only the very best set (option --ambiguity-usage is set to "one").
+			The best set is below. Score: 4586618.6, number of alignments: 32, unaligned bases: 29291
+		This contig is misassembled.
+		This contig is partially unaligned. (Aligned 4598630 out of 4627921 non-N bases (99.37%))
+			Excluding internal overlap of size 11367 between Alignment 1 and 2: 3109632 3338395 | 569460 340690 | 228764 228771 --> 3109632 3327028 | 569460 352057 | 217397 217404
+			Real Alignment 1: 3338394 3689742 | 352056 88 | 351349 351969 | 99.81 | NC_018632.1 contig_1
+			  Extensive misassembly (relocation, inconsistency = 11365) between these two alignments
+			Excluding internal overlap of size 524 between Alignment 2 and 3: 2964030 3109628 | 714542 568937 | 145599 145606 --> 2964030 3109104 | 714542 569461 | 145075 145082
+			Real Alignment 2: 3109632 3327028 | 569460 352057 | 217397 217404 | 100.0 | NC_018632.1 contig_1
+			  Gap between these two alignments (local misassembly). Inconsistency = 527
+			Real Alignment 3: 2964030 3109104 | 714542 569461 | 145075 145082 | 99.99 | NC_018632.1 contig_1
+			  Stretch of 132 mismatches between these two alignments (number of Ns: 0)
+			Excluding internal overlap of size 36 between Alignment 4 and 5: 2963887 2964031 | 715100 714958 | 145 143 --> 2963887 2963995 | 715100 714994 | 109 107
+			Real Alignment 4: 2963579 2963897 | 714993 714675 | 319 319 | 100.0 | NC_018632.1 contig_1
+			  Overlap between these two alignments (local misassembly). Inconsistency = -417
+			Real Alignment 5: 2963887 2963995 | 715100 714994 | 109 107 | 96.55 | NC_018632.1 contig_1
+			  Gap between these two alignments (local misassembly). Inconsistency = -264
+			Excluding internal overlap of size 1580 between Alignment 6 and 7: 3856671 3862070 | 823983 818592 | 5400 5392 --> 3856671 3860491 | 823983 820172 | 3821 3812
+			Real Alignment 6: 2859082 2963578 | 820171 715673 | 104497 104499 | 99.99 | NC_018632.1 contig_1
+			  Extensive misassembly (relocation, inconsistency = -1001410) between these two alignments
+			Excluding internal overlap of size 35 between Alignment 7 and 8: 3856671 3860491 | 823983 820172 | 3821 3812 --> 3856707 3860491 | 823948 820172 | 3785 3777
+			Real Alignment 7: 3856707 3860491 | 823948 820172 | 3785 3777 | 98.89 | NC_018632.1 contig_1
+			  Extensive misassembly (relocation, inconsistency = 1001478) between these two alignments
+			Real Alignment 8: 2435754 2855228 | 1243681 823949 | 419475 419733 | 99.94 | NC_018632.1 contig_1
+			  Gap between these two alignments (local misassembly). Inconsistency = -465
+			Real Alignment 9: 2348575 2435754 | 1331328 1244146 | 87180 87183 | 99.99 | NC_018632.1 contig_1
+			  Gap between these two alignments (local misassembly). Inconsistency = -541
+			Excluding internal overlap of size 34 between Alignment 10 and 11: 2437400 2438649 | 1455671 1454422 | 1250 1250 --> 2437400 2438615 | 1455671 1454456 | 1216 1216
+			Real Alignment 10: 2225993 2348575 | 1454455 1331869 | 122583 122587 | 99.99 | NC_018632.1 contig_1
+			  Extensive misassembly (relocation, inconsistency = -212623) between these two alignments
+			Excluding internal overlap of size 34 between Alignment 11 and 12: 2437400 2438615 | 1455671 1454456 | 1216 1216 --> 2437434 2438615 | 1455637 1454456 | 1182 1182
+			Real Alignment 11: 2437434 2438615 | 1455637 1454456 | 1182 1182 | 100.0 | NC_018632.1 contig_1
+			  Extensive misassembly (relocation, inconsistency = 211439) between these two alignments
+			Real Alignment 12: 2207558 2225994 | 1474074 1455638 | 18437 18437 | 99.99 | NC_018632.1 contig_1
+			  Extensive misassembly (relocation, inconsistency = 28740) between these two alignments
+			Excluding internal overlap of size 133 between Alignment 13 and 14: 1319463 1489645 | 2335649 2164666 | 170183 170984 --> 1319463 1489513 | 2335649 2164799 | 170051 170851
+			Real Alignment 13: 1489282 2178707 | 2164798 1474185 | 689426 690614 | 99.82 | NC_018632.1 contig_1
+			  Overlap between these two alignments (local misassembly). Inconsistency = -232
+			Real Alignment 14: 1319463 1489513 | 2335649 2164799 | 170051 170851 | 99.52 | NC_018632.1 contig_1
+			  Extensive misassembly (relocation, inconsistency = -2066) between these two alignments
+			Excluding internal overlap of size 248 between Alignment 15 and 16: 886478 1074679 | 2771394 2583179 | 188202 188216 --> 886478 1074431 | 2771394 2583427 | 187954 187968
+			Real Alignment 15: 1073876 1319462 | 2583426 2337716 | 245587 245711 | 99.93 | NC_018632.1 contig_1
+			  Overlap between these two alignments (local misassembly). Inconsistency = -556
+			Excluding internal overlap of size 4787 between Alignment 16 and 17: 4561924 4590937 | 2795624 2766608 | 29014 29017 --> 4561924 4586150 | 2795624 2771395 | 24227 24230
+			Real Alignment 16: 886478 1074431 | 2771394 2583427 | 187954 187968 | 99.93 | NC_018632.1 contig_1
+			  Extensive misassembly (relocation, inconsistency = -3699673) between these two alignments
+			Excluding internal overlap of size 15329 between Alignment 17 and 18: 4561924 4586150 | 2795624 2771395 | 24227 24230 --> 4577251 4586150 | 2780295 2771395 | 8900 8901
+			Real Alignment 17: 4577251 4586150 | 2780295 2771395 | 8900 8901 | 99.99 | NC_018632.1 contig_1
+			  Extensive misassembly (relocation, inconsistency = 3690773) between these two alignments
+			Real Alignment 18: 318124 886477 | 3349413 2780296 | 568354 569118 | 99.86 | NC_018632.1 contig_1
+			  Extensive misassembly (relocation, inconsistency = 2797978) between these two alignments
+			Real Alignment 19: 3684457 3689742 | 3349415 3354679 | 5286 5265 | 98.87 | NC_018632.1 contig_1
+			  Extensive misassembly (relocation, inconsistency = -3372000) between these two alignments
+			Real Alignment 20: 317747 318126 | 3354684 3355063 | 380 380 | 98.42 | NC_018632.1 contig_1
+			  Extensive misassembly (relocation, inconsistency = 4721) between these two alignments
+			Real Alignment 21: 261079 312993 | 3407011 3355096 | 51915 51916 | 100.0 | NC_018632.1 contig_1
+			  Extensive misassembly (relocation, inconsistency = -20284) between these two alignments
+			Excluding internal overlap of size 59 between Alignment 22 and 23: 2855325 2860747 | 3646655 3652129 | 5423 5475 --> 2855384 2860747 | 3646714 3652129 | 5364 5416
+			Real Alignment 22: 41666 261126 | 3646713 3427248 | 219461 219466 | 100.0 | NC_018632.1 contig_1
+			  Extensive misassembly (relocation, inconsistency = 2594257) between these two alignments
+			Real Alignment 23: 2855384 2860747 | 3646714 3652129 | 5364 5416 | 98.09 | NC_018632.1 contig_1
+			  Extensive misassembly (relocation, inconsistency = 2818663) between these two alignments
+			Real Alignment 24: 1 36606 | 3688860 3652244 | 36606 36617 | 99.97 | NC_018632.1 contig_1
+			  Not a misassembly [linear representation of circular genome] between these two alignments
+			Real Alignment 25: 4590873 4653851 | 3751840 3688861 | 62979 62980 | 99.99 | NC_018632.1 contig_1
+			  Extensive misassembly (relocation, inconsistency = 28790) between these two alignments
+			Real Alignment 26: 4262781 4561924 | 4051155 3751999 | 299144 299157 | 99.99 | NC_018632.1 contig_1
+			  Extensive misassembly (relocation, inconsistency = -3374) between these two alignments
+			Excluding internal overlap of size 217 between Alignment 27 and 28: 3848698 3849993 | 4214610 4213314 | 1296 1297 --> 3848698 3849775 | 4214610 4213531 | 1078 1080
+			Real Alignment 27: 4103787 4262778 | 4213530 4054532 | 158992 158999 | 99.99 | NC_018632.1 contig_1
+			  Extensive misassembly (relocation, inconsistency = 254011) between these two alignments
+			Excluding internal overlap of size 55 between Alignment 28 and 29: 3848698 3849775 | 4214610 4213531 | 1078 1080 --> 3848753 3849775 | 4214555 4213531 | 1023 1025
+			Real Alignment 28: 3848753 3849775 | 4214555 4213531 | 1023 1025 | 98.69 | NC_018632.1 contig_1
+			  Extensive misassembly (relocation, inconsistency = -255035) between these two alignments
+			Real Alignment 29: 4056623 4103787 | 4261740 4214556 | 47165 47185 | 99.66 | NC_018632.1 contig_1
+			  Gap between these two alignments (local misassembly). Inconsistency = -57
+			Real Alignment 30: 4034450 4055496 | 4284105 4262924 | 21047 21182 | 98.36 | NC_018632.1 contig_1
+			  Gap between these two alignments (local misassembly). Inconsistency = 731
+			Excluding internal overlap of size 2 between Alignment 31 and 32: 3689739 3850425 | 4627901 4467096 | 160687 160806 --> 3689739 3850423 | 4627901 4467098 | 160685 160804
+			Real Alignment 31: 3850679 4033522 | 4467097 4284302 | 182844 182796 | 99.63 | NC_018632.1 contig_1
+			  Gap between these two alignments (local misassembly). Inconsistency = 255
+			Real Alignment 32: 3689739 3850423 | 4627901 4467098 | 160685 160804 | 99.92 | NC_018632.1 contig_1
+		Unaligned bases: 29291
+
+Analyzing coverage...
+Writing SNPs into /projectnb/bf528/students/jennyfz/bu-cds-bf528-project1-week3-jennyfzhao/work/98/fe3631d07751c8187385e6c243a2b3/assembly/contigs_reports/minimap_output/assembly.used_snps
+
+Analysis is finished!
+Founded SNPs were written into /projectnb/bf528/students/jennyfz/bu-cds-bf528-project1-week3-jennyfzhao/work/98/fe3631d07751c8187385e6c243a2b3/assembly/contigs_reports/minimap_output/assembly.used_snps
+
+Results:
+	Local Misassemblies: 10
+	Misassemblies: 19
+		Relocations: 19
+		Translocations: 0
+		Inversions: 0
+	Scaffold gap extensive misassemblies: 0
+	Scaffold gap local misassemblies: 0
+	Misassembled Contigs: 1
+	Misassembled Contig Bases: 4627921
+	Misassemblies Inter-Contig Overlap ("Extra" Aligned Bases): 0
+Unaligned Contigs: 0 + 1 part
+Half Unaligned Contigs with Misassemblies: 0
+Unaligned Bases in Fully and Partially Unaligned Contigs: 29291
+
+Ambiguously Mapped Contigs: 1
+Total Bases in Ambiguously Mapped Contigs: 4627921
+"Extra" Aligned Bases in Ambiguously Mapped Contigs: 0
+Note that --allow-ambiguity option was set to "one" and only first alignment per each of these contigs was used (there is no "extra" aligned bases).
+
+	Covered Bases in Reference: 4580750
+	Raw Aligned Bases in Assembly: 4583177
+	Total Aligned Bases in Assembly (with "Extras"): 4583177
+
+	SNPs: 840
+	Insertions: 4526
+	Deletions: 447
+
