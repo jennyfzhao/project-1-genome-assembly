@@ -43,7 +43,8 @@ process BOWTIE2_ALIGN {
     // smaller binary BAM format on the fly without writing a SAM to disk
     script:
     """ 
-    bowtie2 -x bowtie2_index/${idx.name} -1 ${reads.short1} -2 ${reads.short2} | samtools view -bS - > ${reads.name}.bam
+    set -o pipefail
+    bowtie2 -p $task.cpus -x bowtie2_index/${idx.name} -1 ${reads.short1} -2 ${reads.short2} | samtools view -bS - > ${reads.name}.bam
     """
 
     // The stub block runs instead of `script` with `nextflow run -stub`. It

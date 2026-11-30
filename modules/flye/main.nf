@@ -26,7 +26,7 @@ process FLYE {
     // -o .: write output into the task's work directory
     script:
     """
-    flye --nano-hq $reads.read -o .
+    flye --nano-hq "$reads.read" --threads $task.cpus -o .
     """
 
     // The stub block runs instead of `script` with `nextflow run -stub`. It

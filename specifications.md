@@ -49,7 +49,7 @@ The base environment now pins Nextflow 26.04.6, matching the recorded methods an
 
 ## Execution and published outputs
 
-`main.nf` is the complete workflow and imports its processes from `modules/`. The `local,conda` profile runs processes locally with Conda environments. The `cluster,conda` profile uses SGE, the `bf528` allocation, and the `omp` parallel environment. High-resource processes request 16 CPUs on that cluster profile. Local execution defaults to one CPU. Pilon specifies a Java heap of up to 32 GB, while scheduler memory requests are not explicitly configured.
+`main.nf` is the complete workflow and imports its processes from `modules/`. The `local,conda` profile runs processes locally with Conda environments. The `cluster,conda` profile uses SGE, the `bf528` allocation, and the `omp` parallel environment. High-resource processes request 16 CPUs on the cluster profile. Pilon overrides this to eight slots with `mem_per_core=5G`, a 40 GB allocation for its 32 GB Java heap. The local profile reserves 36 GB for Pilon. The test profile uses 1 GB for its placeholder commands. Flye and Bowtie2 receive their allocated CPU counts, and SAMtools sorting receives the allocation minus one as its additional-thread count. These resource settings have not been benchmarked in a new biological run.
 
 Workflow outputs publish the draft and polished assemblies, FastQC reports, polished and draft QUAST directories, BUSCO results, and BUSCO figure. Process-level publication copies the reference FASTA and Prokka GFF. Filtered reads, assembly indexes, and alignment files remain in the Nextflow work directory. Prokka generates additional annotation files in its task directory, but the module declares and publishes the GFF only.
 

@@ -34,7 +34,7 @@ process SAMTOOLS_SORT {
 
     script:
     """ 
-    samtools sort $aln.bam > ${aln.bam.baseName}.sorted.bam
+    samtools sort -@ ${Math.max(0, task.cpus - 1)} "$aln.bam" -o ${aln.bam.baseName}.sorted.bam
     samtools index ${aln.bam.baseName}.sorted.bam
     """
 
