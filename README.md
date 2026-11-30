@@ -99,8 +99,11 @@ The original analysis ran on Boston University's Shared Computing Cluster using 
 | `project-1-report.ipynb` | Methods, recorded results, and interpretation |
 | `circos_plot/` | Circular genome visualization notebook and exported figures |
 | `results/` | Selected annotation, reference, and BUSCO artifacts from the recorded run |
-| `week1.nf`, `week2.nf` | Earlier development stages retained for provenance |
-| `week3.nf` | Compatibility link to the complete workflow in `main.nf` |
+| `part1.nf` | Initial workflow covering read QC, long-read filtering, and draft assembly |
+| `part2.nf` | Expanded workflow adding short-read alignment and polishing |
+| `part3.nf` | Complete workflow, linked to `main.nf`, adding annotation and evaluation |
+
+The three parts show successive stages of pipeline development. Each later part incorporates the earlier steps. Use `main.nf` or `part3.nf` for the complete analysis.
 
 A complete run publishes QUAST evaluations under `quast_polished/` and `quast_unpolished/`, BUSCO results under `busco_results/`, the BUSCO figure under `busco/`, the Prokka GFF under `prokka/`, and the downloaded reference under the configured output directory. Intermediate outputs, including FastQC reports, filtered reads, assemblies, and BAM files, remain in Nextflow's task work directories. Retain `work/` when inspecting those outputs or resuming a run.
 
